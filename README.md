@@ -55,7 +55,14 @@ LedgerBridge PH is an F&B-focused reconciliation and compliance-readiness SaaS f
    pnpm install
    ```
 
-5. Start the web and API together:
+5. Apply the Task 01 identity schema and local seed data:
+
+   ```bash
+   pnpm --filter @ledgerbridge/api db:migrate
+   pnpm --filter @ledgerbridge/api db:seed
+   ```
+
+6. Start the web and API together:
 
    ```bash
    pnpm dev
@@ -94,6 +101,8 @@ LedgerBridge PH is an F&B-focused reconciliation and compliance-readiness SaaS f
 
 - `pnpm --filter @ledgerbridge/api dev`
 - `pnpm --filter @ledgerbridge/api build`
+- `pnpm --filter @ledgerbridge/api db:migrate`
+- `pnpm --filter @ledgerbridge/api db:seed`
 - `pnpm --filter @ledgerbridge/api lint`
 - `pnpm --filter @ledgerbridge/api typecheck`
 - `pnpm --filter @ledgerbridge/api test`
@@ -112,7 +121,7 @@ LedgerBridge PH is an F&B-focused reconciliation and compliance-readiness SaaS f
 ## Current bootstrap scope
 
 - The web app exposes a bootstrap status page that checks the API readiness contract.
-- The API exposes `GET /healthz` and `GET /readyz`.
+- The API exposes `GET /healthz`, `GET /readyz`, `GET /v1/me`, `GET /v1/me/memberships`, and business membership management endpoints.
 - Docker Compose only manages local dependencies, not the app processes.
 - PostgreSQL is published on host port `55432` so the bootstrap stack stays isolated from any existing local Postgres on `5432` or `5433`.
-- Auth, tenant enforcement, domain CRUD, migrations, and workers are deferred to later task packs.
+- Task Pack 01 adds DB-backed auth tenancy scaffolding with explicit migration and seed commands; deeper business domain CRUD and workers are still deferred to later task packs.

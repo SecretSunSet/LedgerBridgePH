@@ -74,6 +74,30 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserEnvelope"
+        "401":
+          description: Caller is not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /v1/me/memberships:
+    get:
+      tags: [Session]
+      summary: List memberships for the current user
+      operationId: listMyMemberships
+      responses:
+        "200":
+          description: Memberships for the authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipListEnvelope"
+        "401":
+          description: Caller is not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
   /v1/businesses:
     post:
       tags: [Businesses]
@@ -127,6 +151,81 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BusinessEnvelope"
+  /v1/businesses/{businessId}/memberships:
+    get:
+      tags: [Businesses]
+      summary: List memberships visible inside a business workspace
+      operationId: listBusinessMemberships
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      responses:
+        "200":
+          description: Memberships for the selected business
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipListEnvelope"
+        "401":
+          description: Caller is not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "403":
+          description: Caller lacks the role required to view business memberships
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "404":
+          description: Business missing or not visible to the caller
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+    post:
+      tags: [Businesses]
+      summary: Create a business membership
+      operationId: createBusinessMembership
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMembershipRequest"
+      responses:
+        "201":
+          description: Membership created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipEnvelope"
+        "401":
+          description: Caller is not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "403":
+          description: Caller lacks the role required to create memberships
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "404":
+          description: Business missing or not visible to the caller
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "409":
+          description: Membership already exists for the selected subject in that business
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
   /v1/businesses/{businessId}/branches:
     get:
       tags: [Branches]
@@ -982,13 +1081,66 @@ components:
       properties:
         id: { type: string, format: uuid }
         email: { type: string, format: email }
-        fullName: { type: string }
+        fullName: { type: [string, 'null'] }
         status: { type: string }
     UserEnvelope:
       type: object
       properties:
         data: { $ref: "#/components/schemas/User" }
         meta: { $ref: "#/components/schemas/Meta" }
+    BusinessSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        legalName: { type: string }
+        tradeName: { type: [string, 'null'] }
+        timezone: { type: string }
+        currencyCode: { type: string }
+        status: { type: string }
+    Membership:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        businessId: { type: string, format: uuid }
+        userId: { type: string, format: uuid }
+        role:
+          type: string
+          enum: [tenant_admin, finance_manager, bookkeeper, approver, viewer, support_admin]
+        status:
+          type: string
+          enum: [active, inactive, archived]
+        invitedAt: { type: [string, 'null'], format: date-time }
+        acceptedAt: { type: [string, 'null'], format: date-time }
+        business:
+          oneOf:
+            - $ref: "#/components/schemas/BusinessSummary"
+            - { type: "null" }
+        user:
+          oneOf:
+            - $ref: "#/components/schemas/User"
+            - { type: "null" }
+    MembershipEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/Membership" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    MembershipListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Membership" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CreateMembershipRequest:
+      type: object
+      required: [authSubject, email, role]
+      properties:
+        authSubject: { type: string }
+        email: { type: string, format: email }
+        fullName: { type: [string, 'null'] }
+        role:
+          type: string
+          enum: [tenant_admin, finance_manager, bookkeeper, approver, viewer, support_admin]
     Business:
       type: object
       properties:

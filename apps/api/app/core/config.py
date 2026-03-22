@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -25,8 +26,11 @@ class Settings(BaseSettings):
     object_storage_bucket: str = "ledgerbridge-local"
     object_storage_access_key: str = "minio"
     object_storage_secret_key: str = "minio123"
-    auth_jwks_url: str = "https://example.com/.well-known/jwks.json"
+    auth_jwt_verification_mode: Literal["local_hs256", "jwks"] = "local_hs256"
+    auth_jwks_url: str = ""
+    auth_jwt_secret: str = "ledgerbridge-local-dev-secret"
     auth_audience: str = "ledgerbridge-api"
+    auth_issuer: str = ""
     sentry_dsn: str = ""
 
     @property

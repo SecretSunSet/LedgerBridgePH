@@ -1,9 +1,9 @@
 from typing import Annotated
-from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Request, Response, status
 from fastapi.responses import JSONResponse
 
+from app.api.http import get_request_id
 from app.core.config import Settings, get_settings
 from app.schemas.health import HealthzResponse, ReadyzResponse
 from app.services.health import ReadinessService, create_readiness_service
@@ -27,20 +27,14 @@ async def get_readiness_service(
 ReadinessServiceDependency = Annotated[ReadinessService, Depends(get_readiness_service)]
 
 
-def issue_request_id(request: Request, response: Response | None = None) -> str:
-    request_id = request.headers.get("x-request-id", str(uuid4()))
-    if response is not None:
-        response.headers["x-request-id"] = request_id
-    return request_id
-
-
 @router.get("/healthz", response_model=HealthzResponse)
 async def get_healthz(
     request: Request,
     response: Response,
     settings: SettingsDependency,
 ) -> HealthzResponse:
-    request_id = issue_request_id(request, response)
+    request_id = get_request_id(request)
+    response.headers["x-request-id"] = request_id
     return HealthzResponse(
         status="ok",
         service=settings.app_name,
@@ -61,7 +55,7 @@ async def get_readyz(
     readiness_service: ReadinessServiceDependency,
 ) -> ReadyzResponse | JSONResponse:
     report = readiness_service.get_readiness_report()
-    request_id = issue_request_id(request)
+    request_id = get_request_id(request)
     payload = ReadyzResponse(
         status=report.status,
         service=settings.app_name,
