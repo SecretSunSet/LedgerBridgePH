@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LedgerBridge PH - Turn messy sales data into clean records</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f9f9fe",
+                        "surface-container-high": "#e8e8ed",
+                        "surface-bright": "#f9f9fe",
+                        "outline-variant": "#c1c6d7",
+                        "on-secondary-container": "#2d4c83",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-tertiary-fixed": "#351000",
+                        "surface-container-highest": "#e2e2e7",
+                        "tertiary-container": "#c64f00",
+                        "inverse-surface": "#2e3034",
+                        "primary-container": "#0070eb",
+                        "surface-variant": "#e2e2e7",
+                        "outline": "#717786",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f0f5",
+                        "on-surface": "#1a1c1f",
+                        "inverse-primary": "#adc6ff",
+                        "on-primary-fixed": "#001a41",
+                        "surface-tint": "#005bc1",
+                        "on-secondary-fixed-variant": "#26467d",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#ededf2",
+                        "primary": "#0058bc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#414755",
+                        "on-primary-fixed-variant": "#004493",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "secondary": "#405e96",
+                        "surface": "#f9f9fe",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "surface-dim": "#d9dade",
+                        "on-secondary-fixed": "#001a41",
+                        "on-primary-container": "#fefcff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-background": "#1a1c1f",
+                        "tertiary": "#9e3d00",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#a1befd",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f3f8",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#d8e2ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .atmospheric-shadow {
+            box-shadow: 0px 10px 40px rgba(26, 28, 31, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-[0_10px_40px_rgba(26,28,31,0.06)] flex justify-between items-center w-full px-6 h-16 fixed top-0 left-0 z-50 font-['Inter'] antialiased tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold tracking-tighter text-slate-900 dark:text-slate-50">LedgerBridge PH</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400 pb-1 text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200 text-sm font-medium" href="#">Reports</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200 text-sm font-medium" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container ml-2">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Professional user profile picture avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-DJSuis2QPrn-twofnx988ApP_NFkimnRF5I5bsC5sAbDcavaZU4YNiDkWdMWDFNhJW81ay2_v_xKJV6i8ZKph28ssVoMKkIyXM1nbDGI5u-VH0OMKXAMVZq63t4GecJl-Vd5mCTUsiWS754CL-gZAx5GoPxKq7ewAJ4hS2j9IOZ0NZaNglHOb0ARMcItw8tsULSIQtLZbhrfv681MBLszsx4FbF0jUtK60kgp4_00qWy2Q_5BokRlgQ5YPZ8_N6KHR0pJp9ZCIc"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="min-h-screen pt-16 flex flex-col relative overflow-hidden">
+<!-- Abstract Background Elements -->
+<div class="absolute top-0 right-0 -z-10 w-[800px] h-[800px] bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl opacity-50 translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 left-0 -z-10 w-[600px] h-[600px] bg-gradient-to-tr from-secondary-container/20 to-transparent rounded-full blur-3xl opacity-40 -translate-x-1/2 translate-y-1/2"></div>
+<div class="container mx-auto px-6 flex-1 flex flex-col md:flex-row items-center gap-12 py-12 md:py-24">
+<!-- Hero Text Section (Asymmetric Left) -->
+<div class="w-full md:w-1/2 flex flex-col gap-8">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 bg-surface-container-high rounded-full w-fit">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<span class="text-sm font-semibold text-on-surface-variant tracking-wide">F&amp;B COMPLIANCE AUTOMATION</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tight text-on-surface leading-[1.1]">
+                    Turn messy sales data into <span class="bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent">clean records.</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-lg leading-relaxed">
+                    Automate your restaurant's reconciliation process with LedgerBridge PH. Bridging the gap between POS output and accounting accuracy.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4">
+<div class="flex items-center gap-3">
+<div class="flex -space-x-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-4 border-background" data-alt="User testimonial profile image one" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBipIL5ve59HQekOyN8RSQNnIG5113HRLuE1q7puR1cHCoWnFEykC7HTDgLB0og-RozRIMP5kq3v5o0Au3Xy-G-Tte3B_8UMRTSd7PLrDvuy-Vo9vu2S1kUpqOeiKwc51v67WCR_hymNszJ6uxhssycAiyKd_R3YENJeas6v4IzPS5IgO9z0-s_Xzq7iVQ6wS6u-18AhdyirQCptr-B0iL9KHfJCQ_6IyWxUn2KpPUL7rlCHFarStSFO-n4sqZDHEu93Z4TvkcLf0"/>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-4 border-background" data-alt="User testimonial profile image two" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNT4SvsmuN_ewIRt2nWn3C5Cqmw-KA0M0uNL8IsmlSOT5WCx4KfppZMzwXpqQIjXBGU9ixWc6u-5psjxqarVugRr3KlFoJvHrk3UN5ibqluSdzzmVk028DbPgm05tFjl446dN_Mow2pn9qAddiYaKhlGpLiOA8UhyQTfc1q072qjCTqGilFU6JwApvV-tkPb0fMAqgAdTU2H8uRVF3_sEvO0iGSowTEo0_ll-qefZP48RjX3-mSIwrPzDSPvDR4Mxs1c5uV-ultLg"/>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-4 border-background" data-alt="User testimonial profile image three" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJwJJr_f8mHQvw1rsJAsMRKLKmzPculzkgcejDTv9CaTVsxevsi66mJf7GnJrfkwlZO8rq1k3EY4zJH-UYQLnLO3AMVfEBV5PC538ogcFjqHHy3eo-kMLGE6DG4L-9Bn6uRYvdwhqiyidkpTp6YuSSKJNcoITBd0mJ7vstbKF2Q7OaahSLX04wPUM7TXiHchrJHsAXptaCCyhYTOnF6QOH4BpPNm_DKuTyQ3uwh1ThWIrTt2E6zsJEKFRzQ9XwGiiU07JhDtl9pOk"/>
+</div>
+<div class="text-sm">
+<p class="font-bold text-on-surface">500+ Businesses</p>
+<p class="text-on-surface-variant">Trust LedgerBridge PH</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sign-in Card (Apple-inspired Elevation) -->
+<div class="w-full md:w-1/2 flex justify-center md:justify-end">
+<div class="w-full max-w-md glass-effect atmospheric-shadow rounded-lg p-10 flex flex-col gap-8 border border-white/20">
+<div class="flex flex-col gap-2">
+<h2 class="text-3xl font-headline font-bold text-on-surface tracking-tight">Welcome back</h2>
+<p class="text-on-surface-variant">Enter your credentials to access your dashboard.</p>
+</div>
+<div class="flex flex-col gap-4">
+<button class="flex items-center justify-center gap-3 w-full py-4 px-6 bg-surface-container-low hover:bg-surface-container-high transition-all duration-200 rounded-lg font-semibold text-on-surface">
+<img alt="Google Logo" class="w-5 h-5" data-alt="Google colorful brand icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBVLMFgo1VExr6KyEKCv-cDjecYI7xgaUiNn1jZ0JxcY-a5a4O5OAV15ix_uOOAzjuvM5lf3zjXlwm7Y2KiJpeT2s5qIYV5lnSZqj7Kf9249qbEeRP_GdrOO2virntR7fPt3rO9-YtGA6faY9WgjJwIJ5ieytY9BXAoVhE0kqWb3BWCBPJXM_VoBOR-6fP7H3T96iyVrkTAkInOC-u95n5CZxCPu2X38cO6Z3s34jeDjK9HAiV1e1PZ3_rGvdqs__NitNt-8E4FN0"/>
+                            Sign in with Google
+                        </button>
+<div class="flex items-center gap-4 py-2">
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+<span class="text-xs font-bold text-outline uppercase tracking-widest">or email</span>
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+</div>
+<form class="flex flex-col gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-bold text-on-surface-variant ml-1 uppercase tracking-wider">Work Email</label>
+<input class="w-full px-5 py-4 bg-surface-container-low border-none rounded-sm focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all text-on-surface placeholder:text-outline/60" placeholder="name@company.com" type="email"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="text-xs font-bold text-on-surface-variant ml-1 uppercase tracking-wider">Password</label>
+<a class="text-xs font-semibold text-primary hover:underline" href="#">Forgot?</a>
+</div>
+<input class="w-full px-5 py-4 bg-surface-container-low border-none rounded-sm focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all text-on-surface placeholder:text-outline/60" placeholder="••••••••" type="password"/>
+</div>
+<button class="mt-4 w-full py-4 px-6 bg-gradient-to-tr from-primary to-primary-container text-on-primary font-bold rounded-full shadow-lg shadow-primary/20 hover:shadow-xl hover:translate-y-[-2px] transition-all duration-300" type="submit">
+                                Sign In to LedgerBridge
+                            </button>
+</form>
+</div>
+<p class="text-center text-sm text-on-surface-variant">
+                        Don't have an account? <a class="text-primary font-bold hover:underline" href="#">Request access</a>
+</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bento Section: Why Simplicity Matters -->
+<section class="bg-surface-container-low py-24">
+<div class="container mx-auto px-6">
+<div class="flex flex-col gap-4 mb-16 text-center">
+<h2 class="text-4xl font-headline font-bold text-on-surface">Designed for clarity.</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl mx-auto">Complex data reconciliation made intuitive through careful industrial design principles.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Bento Item 1: Wide -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-lg p-10 atmospheric-shadow group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex flex-col md:flex-row gap-10 items-center">
+<div class="flex-1 space-y-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<h3 class="text-2xl font-bold text-on-surface">Instant Insights</h3>
+<p class="text-on-surface-variant leading-relaxed">Get a bird's eye view of your financial health across multiple locations with zero manual data entry.</p>
+</div>
+<div class="flex-1 w-full">
+<div class="aspect-video bg-surface-container-high rounded-lg overflow-hidden relative border border-outline-variant/10">
+<img alt="Dashboard Preview" class="w-full h-full object-cover" data-alt="Sleek analytical dashboard showing colorful bar charts and data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvyn5kiTwB1aTKfDBzAxrUFev4SEncV05t4t0o_UanWAI_6p_TLSTQvogQc_VOGFEvYJaCiZ4i-Dfyg_5bjnOg_yjy7eeWXx6F2h5s03YEpFuGW3Jh5zLZ8cNsCNzwG8raIkC7Oq_twRNZJOvVMNYoEWBuLdWikVEbZzUaL4ocFwxwpOHJhLG4AvevYyEw7JP68IXOI3K9SFpJAQdP0GNzOofoaYHg1QLECna7HNMuxFLYvgHOdda9NFxJ1ASXGk9nueFaC__30BQ"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Item 2: Tall -->
+<div class="bg-gradient-to-br from-primary to-primary-container rounded-lg p-10 text-on-primary flex flex-col justify-between atmospheric-shadow group hover:translate-y-[-4px] transition-all duration-300">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined">security</span>
+</div>
+<h3 class="text-2xl font-bold">Bank-Grade Trust</h3>
+<p class="text-on-primary/80 leading-relaxed">Your data is encrypted with enterprise-level security protocols at every bridge.</p>
+</div>
+<div class="mt-8 pt-8 border-t border-white/10">
+<div class="flex items-center gap-2">
+<span class="text-3xl font-black">99.9%</span>
+<span class="text-sm font-medium opacity-80">Accuracy Rate</span>
+</div>
+</div>
+</div>
+<!-- Bento Item 3: Regular -->
+<div class="bg-surface-container-lowest rounded-lg p-8 atmospheric-shadow hover:translate-y-[-4px] transition-all duration-300">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">upload_file</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface">Seamless Imports</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Drop your CSV or connect your API. LedgerBridge maps fields automatically using AI-driven detection.</p>
+</div>
+</div>
+<!-- Bento Item 4: Regular -->
+<div class="bg-surface-container-lowest rounded-lg p-8 atmospheric-shadow hover:translate-y-[-4px] transition-all duration-300">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface">Smart Exceptions</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Don't hunt for errors. We flag discrepancies and anomalies instantly so you can focus on the fixes.</p>
+</div>
+</div>
+<!-- Bento Item 5: Regular -->
+<div class="bg-surface-container-lowest rounded-lg p-8 atmospheric-shadow hover:translate-y-[-4px] transition-all duration-300">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">assessment</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface">Tax Compliance</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Generate reports that are ready for BIR audits with just a single click. Compliance made effortless.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface py-16">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-12 border-t border-outline-variant/15 pt-12">
+<div class="flex flex-col gap-4">
+<span class="text-xl font-black tracking-tighter text-primary">LedgerBridge PH</span>
+<p class="text-on-surface-variant max-w-xs text-sm">Empowering F&amp;B businesses in the Philippines with world-class financial reconciliation tools.</p>
+</div>
+<div class="flex flex-wrap gap-12">
+<div class="flex flex-col gap-4">
+<span class="text-xs font-bold text-on-surface uppercase tracking-widest">Product</span>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">API docs</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-xs font-bold text-on-surface uppercase tracking-widest">Company</span>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-xs font-bold text-on-surface uppercase tracking-widest">Support</span>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Sales</a>
+</div>
+</div>
+</div>
+<div class="mt-20 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-outline font-medium tracking-wide">
+<span>© 2024 LedgerBridge PH. All rights reserved.</span>
+<div class="flex gap-6">
+<a class="hover:text-on-surface transition-colors" href="#">Facebook</a>
+<a class="hover:text-on-surface transition-colors" href="#">LinkedIn</a>
+<a class="hover:text-on-surface transition-colors" href="#">X</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

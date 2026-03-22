@@ -1,0 +1,4 @@
+OR #,Txn Date,BranchCode,Channel,Gross Amt,Discount Amt,VAT Amt,Net Amt,Status
+INV-2026-0001,2026-03-01 10:12:00,MNL-001,Walk-in,1120.00,120.00,107.14,1000.00,completed
+INV-2026-0002,2026-03-01 10:44:00,MNL-001,GrabFood,560.00,0.00,60.00,500.00,completed
+INV-2026-0003,2026-03-01 11:05:00,MNL-001,Foodpanda,336.00,36.00,32.14,300.00,completed

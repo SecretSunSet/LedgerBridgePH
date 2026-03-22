@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Branches &amp; Channels | LedgerBridge PH</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#9e3d00",
+              "on-tertiary-fixed": "#351000",
+              "on-secondary-container": "#2d4c83",
+              "on-tertiary-fixed-variant": "#7c2e00",
+              "error": "#ba1a1a",
+              "surface-dim": "#d9dade",
+              "surface-container-high": "#e8e8ed",
+              "on-background": "#1a1c1f",
+              "tertiary-fixed-dim": "#ffb595",
+              "on-secondary-fixed": "#001a41",
+              "background": "#f9f9fe",
+              "on-error-container": "#93000a",
+              "primary-container": "#0070eb",
+              "surface-container": "#ededf2",
+              "inverse-on-surface": "#f0f0f5",
+              "on-surface": "#1a1c1f",
+              "surface-tint": "#005bc1",
+              "on-tertiary-container": "#fffbff",
+              "on-primary-fixed": "#001a41",
+              "primary": "#0058bc",
+              "primary-fixed": "#d8e2ff",
+              "surface-bright": "#f9f9fe",
+              "secondary": "#405e96",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#004493",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#2e3034",
+              "inverse-primary": "#adc6ff",
+              "surface-container-low": "#f3f3f8",
+              "on-surface-variant": "#414755",
+              "secondary-fixed-dim": "#adc6ff",
+              "surface-variant": "#e2e2e7",
+              "outline-variant": "#c1c6d7",
+              "secondary-fixed": "#d8e2ff",
+              "on-primary-container": "#fefcff",
+              "secondary-container": "#a1befd",
+              "on-tertiary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface": "#f9f9fe",
+              "surface-container-highest": "#e2e2e7",
+              "on-secondary-fixed-variant": "#26467d",
+              "tertiary-fixed": "#ffdbcc",
+              "outline": "#717786",
+              "on-error": "#ffffff",
+              "primary-fixed-dim": "#adc6ff",
+              "tertiary-container": "#c64f00",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(249, 249, 254, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased flex overflow-hidden">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden md:flex h-screen w-64 bg-slate-50 dark:bg-slate-950 flex-col p-4 gap-y-2 border-r border-surface-variant/30">
+<div class="mb-8 px-4 py-6">
+<h1 class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">LedgerBridge PH</h1>
+<p class="text-xs text-slate-500 font-medium tracking-wide">Financial Recon</p>
+</div>
+<nav class="flex-1 flex flex-col gap-y-1">
+<!-- Dashboard Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<!-- Workspace Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-medium text-sm">Workspace Setup</span>
+</a>
+<!-- Branches Tab (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-blue-600 rounded-2xl shadow-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="store" style="font-variation-settings: 'FILL' 1;">store</span>
+<span class="font-semibold text-sm">Branches</span>
+</a>
+<!-- Channels Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-medium text-sm">Channels</span>
+</a>
+<!-- Period Close Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-medium text-sm">Period Close</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-medium text-sm">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 rounded-2xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium text-sm">Sign Out</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col relative h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full md:w-[calc(100%-16rem)] z-50 glass-nav border-b border-surface-variant/20 h-16 flex items-center justify-between px-6">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-on-surface" data-icon="menu">menu</span>
+<span class="text-sm font-semibold tracking-tight text-on-surface-variant md:hidden">LedgerBridge PH</span>
+<div class="hidden sm:flex bg-surface-container-low px-4 py-2 rounded-full items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface" placeholder="Search branches..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-fixed overflow-hidden ml-1">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvTqjPZeDJ4wU_vJtqe8O2tCK6u1BhsbDN4MjqPO9PQEYU2qileicisasPr6cQinkPkJSx6NHqNRRsr3QNOYc-0FgRWDGeGSFatFNj01YHoO9bQZwwlgKhKvv4e1gs21uJ2h5wyAUSu2pd4yfaU1agg8x7uSLL2OBuN6eP6pk71AxC-hKW4xpMzoKChK8u-MZ2BuXOKE2bvuXApQkpR2ThwkeNVMuadwtirxnNf0YMfphNb4eaa7OMOjtXYs80NfqslVUF98BZ5mY"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto pt-24 pb-32 px-6 md:px-12 bg-background">
+<div class="max-w-6xl mx-auto">
+<!-- Editorial Header -->
+<div class="mb-10">
+<h2 class="text-4xl font-extrabold tracking-tight text-on-background mb-3">Branches &amp; Channels</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">
+                        Define where your sales data originates. Manage physical locations and digital endpoints to maintain a unified reconciliation stream.
+                    </p>
+</div>
+<!-- Branch Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Branch Card 1: Active -->
+<div class="bg-surface-container-lowest border border-surface-variant/20 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] font-bold tracking-[0.1em] text-primary uppercase mb-1 block">NCR REGION</span>
+<h3 class="text-xl font-bold text-on-surface tracking-tight">Manila HQ</h3>
+<p class="text-on-surface-variant font-medium text-xs">CODE: MNL-001</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Operational Context -->
+<div class="grid grid-cols-3 gap-2 mb-6 p-3 bg-surface-container-low/50 rounded-xl">
+<div class="text-center">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase mb-1">Health</p>
+<p class="text-sm font-bold text-green-600">99.2%</p>
+</div>
+<div class="text-center border-x border-outline-variant/30">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase mb-1">Exceptions</p>
+<p class="text-sm font-bold text-on-surface">12</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase mb-1">Last Sync</p>
+<p class="text-[10px] font-semibold text-on-surface mt-1">2m ago</p>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-3">Active Channels</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 bg-surface-container text-on-surface font-semibold text-[11px] rounded-full">Walk-in</span>
+<span class="px-3 py-1.5 bg-surface-container text-on-surface font-semibold text-[11px] rounded-full">GrabFood</span>
+<span class="px-3 py-1.5 bg-surface-container text-on-surface font-semibold text-[11px] rounded-full">Foodpanda</span>
+<button class="h-7 w-7 flex items-center justify-center bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Branch Card 2: Active -->
+<div class="bg-surface-container-lowest border border-surface-variant/20 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] font-bold tracking-[0.1em] text-primary uppercase mb-1 block">CEBU REGION</span>
+<h3 class="text-xl font-bold text-on-surface tracking-tight">Cebu IT Park</h3>
+<p class="text-on-surface-variant font-medium text-xs">CODE: CEB-004</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="grid grid-cols-3 gap-2 mb-6 p-3 bg-surface-container-low/50 rounded-xl">
+<div class="text-center">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase mb-1">Health</p>
+<p class="text-sm font-bold text-green-600">98.5%</p>
+</div>
+<div class="text-center border-x border-outline-variant/30">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase mb-1">Exceptions</p>
+<p class="text-sm font-bold text-orange-600">45</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase mb-1">Last Sync</p>
+<p class="text-[10px] font-semibold text-on-surface mt-1">15m ago</p>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-3">Active Channels</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 bg-surface-container text-on-surface font-semibold text-[11px] rounded-full">Walk-in</span>
+<span class="px-3 py-1.5 bg-surface-container text-on-surface font-semibold text-[11px] rounded-full">Pick-up</span>
+<button class="h-7 w-7 flex items-center justify-center bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Branch Card 3: Inactive -->
+<div class="bg-surface-container-low/40 border border-outline-variant/50 rounded-2xl p-6 transition-all duration-300 opacity-80 grayscale-[0.5]">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] font-bold tracking-[0.1em] text-outline uppercase mb-1 block">DAVAO REGION</span>
+<h3 class="text-xl font-bold text-outline tracking-tight">Davao Central</h3>
+<p class="text-on-surface-variant/60 font-medium text-xs">CODE: DVO-012</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="grid grid-cols-3 gap-2 mb-6 p-3 bg-surface-variant/20 rounded-xl">
+<div class="text-center">
+<p class="text-[10px] font-bold text-on-surface-variant/50 uppercase mb-1">Health</p>
+<p class="text-sm font-bold text-on-surface-variant/50">—</p>
+</div>
+<div class="text-center border-x border-outline-variant/30">
+<p class="text-[10px] font-bold text-on-surface-variant/50 uppercase mb-1">Exceptions</p>
+<p class="text-sm font-bold text-on-surface-variant/50">0</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold text-on-surface-variant/50 uppercase mb-1">Last Sync</p>
+<p class="text-[10px] font-semibold text-on-surface-variant/50 mt-1">Inactive</p>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant/50 uppercase tracking-wider mb-3">Active Channels</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-surface-variant/30 text-outline font-semibold text-[11px] rounded-full italic">No active channels</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Footer -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest border border-surface-variant/20 p-5 rounded-2xl flex items-center gap-4">
+<div class="h-10 w-10 bg-primary-fixed text-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="apartment">apartment</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Total Branches</p>
+<p class="text-xl font-bold">12</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant/20 p-5 rounded-2xl flex items-center gap-4">
+<div class="h-10 w-10 bg-secondary-fixed text-secondary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="share">share</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Active Channels</p>
+<p class="text-xl font-bold">48</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant/20 p-5 rounded-2xl flex items-center gap-4">
+<div class="h-10 w-10 bg-tertiary-fixed text-tertiary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="sync_alt">sync_alt</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Sync Integrity</p>
+<p class="text-xl font-bold">98.8%</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-8 right-8 bg-[#007AFF] text-white flex items-center gap-2 px-6 py-3.5 rounded-full shadow-[0px_10px_30px_rgba(0,122,255,0.3)] hover:shadow-[0px_15px_40px_rgba(0,122,255,0.4)] hover:-translate-y-1 transition-all z-50 group">
+<span class="material-symbols-outlined text-xl" data-icon="add">add</span>
+<span class="font-bold tracking-tight text-sm">Add Branch</span>
+</button>
+<!-- Mobile Nav Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-20 glass-nav border-t border-surface-variant/30 flex items-center justify-around px-4 z-50">
+<a class="flex flex-col items-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] mt-1 font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center text-blue-600" href="#">
+<span class="material-symbols-outlined" data-icon="store" style="font-variation-settings: 'FILL' 1;">store</span>
+<span class="text-[10px] mt-1 font-bold">Branches</span>
+</a>
+<a class="flex flex-col items-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-[10px] mt-1 font-medium">Channels</span>
+</a>
+<a class="flex flex-col items-center text-slate-500" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-[10px] mt-1 font-medium">Sign Out</span>
+</a>
+</nav>
+</div>
+</body></html>

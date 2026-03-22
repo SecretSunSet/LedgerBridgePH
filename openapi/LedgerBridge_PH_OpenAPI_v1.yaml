@@ -1,0 +1,1477 @@
+openapi: 3.1.0
+info:
+  title: LedgerBridge PH API
+  version: 1.0.0
+  description: >
+    MVP v1 API for LedgerBridge PH, a reconciliation and compliance-readiness platform
+    for Philippine SMBs. This contract focuses on workspace setup, imports, mapping,
+    validation, reconciliation, issues, approvals, exports, and audit review.
+servers:
+  - url: https://api.ledgerbridge.ph
+    description: Production
+  - url: https://staging-api.ledgerbridge.ph
+    description: Staging
+tags:
+  - name: Health
+  - name: Session
+  - name: Businesses
+  - name: Branches
+  - name: Channels
+  - name: Reporting Periods
+  - name: Uploads
+  - name: Import Batches
+  - name: Mapping
+  - name: Validation
+  - name: Reconciliation
+  - name: Issues
+  - name: Approvals
+  - name: Exports
+  - name: Audit
+security:
+  - bearerAuth: []
+paths:
+  /healthz:
+    get:
+      tags: [Health]
+      summary: Liveness check
+      operationId: getHealthz
+      security: []
+      responses:
+        "200":
+          description: API process is alive
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthzResponse"
+  /readyz:
+    get:
+      tags: [Health]
+      summary: Readiness check
+      operationId: getReadyz
+      security: []
+      responses:
+        "200":
+          description: API is ready to serve requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadyzResponse"
+        "503":
+          description: API is reachable but at least one dependency is degraded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadyzResponse"
+  /v1/me:
+    get:
+      tags: [Session]
+      summary: Get current user profile
+      operationId: getMe
+      responses:
+        "200":
+          description: Current user profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserEnvelope"
+  /v1/businesses:
+    post:
+      tags: [Businesses]
+      summary: Create a business workspace
+      operationId: createBusiness
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBusinessRequest"
+      responses:
+        "201":
+          description: Business created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessEnvelope"
+  /v1/businesses/{businessId}:
+    get:
+      tags: [Businesses]
+      summary: Get business details
+      operationId: getBusiness
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      responses:
+        "200":
+          description: Business details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessEnvelope"
+    patch:
+      tags: [Businesses]
+      summary: Update business details
+      operationId: updateBusiness
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBusinessRequest"
+      responses:
+        "200":
+          description: Business updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessEnvelope"
+  /v1/businesses/{businessId}/branches:
+    get:
+      tags: [Branches]
+      summary: List branches
+      operationId: listBranches
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - in: query
+          name: status
+          schema: { type: string, enum: [active, inactive, archived] }
+      responses:
+        "200":
+          description: Branch list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BranchListEnvelope"
+    post:
+      tags: [Branches]
+      summary: Create a branch
+      operationId: createBranch
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBranchRequest"
+      responses:
+        "201":
+          description: Branch created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BranchEnvelope"
+  /v1/businesses/{businessId}/branches/{branchId}:
+    get:
+      tags: [Branches]
+      summary: Get branch
+      operationId: getBranch
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/BranchIdPath"
+      responses:
+        "200":
+          description: Branch details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BranchEnvelope"
+    patch:
+      tags: [Branches]
+      summary: Update branch
+      operationId: updateBranch
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/BranchIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBranchRequest"
+      responses:
+        "200":
+          description: Branch updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BranchEnvelope"
+  /v1/businesses/{businessId}/channels:
+    get:
+      tags: [Channels]
+      summary: List channels
+      operationId: listChannels
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      responses:
+        "200":
+          description: Channel list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChannelListEnvelope"
+    post:
+      tags: [Channels]
+      summary: Create channel
+      operationId: createChannel
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateChannelRequest"
+      responses:
+        "201":
+          description: Channel created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChannelEnvelope"
+  /v1/businesses/{businessId}/channels/{channelId}:
+    patch:
+      tags: [Channels]
+      summary: Update channel
+      operationId: updateChannel
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/ChannelIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateChannelRequest"
+      responses:
+        "200":
+          description: Channel updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChannelEnvelope"
+  /v1/businesses/{businessId}/reporting-periods:
+    get:
+      tags: [Reporting Periods]
+      summary: List reporting periods
+      operationId: listReportingPeriods
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      responses:
+        "200":
+          description: Reporting periods
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportingPeriodListEnvelope"
+    post:
+      tags: [Reporting Periods]
+      summary: Create reporting period
+      operationId: createReportingPeriod
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateReportingPeriodRequest"
+      responses:
+        "201":
+          description: Reporting period created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportingPeriodEnvelope"
+  /v1/businesses/{businessId}/reporting-periods/{periodId}:
+    get:
+      tags: [Reporting Periods]
+      summary: Get reporting period
+      operationId: getReportingPeriod
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/PeriodIdPath"
+      responses:
+        "200":
+          description: Reporting period
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportingPeriodEnvelope"
+    patch:
+      tags: [Reporting Periods]
+      summary: Update reporting period
+      operationId: updateReportingPeriod
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/PeriodIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateReportingPeriodRequest"
+      responses:
+        "200":
+          description: Reporting period updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportingPeriodEnvelope"
+  /v1/businesses/{businessId}/uploads/initiate:
+    post:
+      tags: [Uploads]
+      summary: Initiate direct file upload
+      operationId: initiateUpload
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InitiateUploadRequest"
+      responses:
+        "200":
+          description: Upload target details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadInitiationEnvelope"
+  /v1/businesses/{businessId}/uploads/complete:
+    post:
+      tags: [Uploads]
+      summary: Complete file upload and create import batch
+      operationId: completeUpload
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompleteUploadRequest"
+      responses:
+        "201":
+          description: Import batch created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportBatchEnvelope"
+  /v1/businesses/{businessId}/import-batches:
+    get:
+      tags: [Import Batches]
+      summary: List import batches
+      operationId: listImportBatches
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/Cursor"
+        - in: query
+          name: state
+          schema: { type: string }
+        - in: query
+          name: sourceType
+          schema: { type: string }
+        - in: query
+          name: reportingPeriodId
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Import batches
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportBatchListEnvelope"
+  /v1/businesses/{businessId}/import-batches/{batchId}:
+    get:
+      tags: [Import Batches]
+      summary: Get import batch
+      operationId: getImportBatch
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/BatchIdPath"
+      responses:
+        "200":
+          description: Import batch details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportBatchEnvelope"
+  /v1/businesses/{businessId}/import-batches/{batchId}/retry:
+    post:
+      tags: [Import Batches]
+      summary: Retry an import batch from an allowed stage
+      operationId: retryImportBatch
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/BatchIdPath"
+      responses:
+        "202":
+          description: Retry job queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AsyncJobEnvelope"
+  /v1/businesses/{businessId}/import-batches/{batchId}/mapping-suggestions:
+    get:
+      tags: [Mapping]
+      summary: Get mapping suggestions for an import batch
+      operationId: getMappingSuggestions
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/BatchIdPath"
+      responses:
+        "200":
+          description: Mapping suggestions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MappingSuggestionsEnvelope"
+  /v1/businesses/{businessId}/import-batches/{batchId}/mapping-confirmations:
+    post:
+      tags: [Mapping]
+      summary: Confirm mapping for an import batch
+      operationId: confirmMapping
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/BatchIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConfirmMappingRequest"
+      responses:
+        "200":
+          description: Mapping confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportBatchEnvelope"
+  /v1/businesses/{businessId}/mapping-templates:
+    get:
+      tags: [Mapping]
+      summary: List mapping templates
+      operationId: listMappingTemplates
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      responses:
+        "200":
+          description: Mapping templates
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MappingTemplateListEnvelope"
+    post:
+      tags: [Mapping]
+      summary: Create mapping template
+      operationId: createMappingTemplate
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMappingTemplateRequest"
+      responses:
+        "201":
+          description: Template created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MappingTemplateEnvelope"
+  /v1/businesses/{businessId}/mapping-templates/{templateId}/activate:
+    post:
+      tags: [Mapping]
+      summary: Activate a mapping template version
+      operationId: activateMappingTemplate
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/TemplateIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActivateMappingTemplateRequest"
+      responses:
+        "200":
+          description: Template activated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MappingTemplateEnvelope"
+  /v1/businesses/{businessId}/import-batches/{batchId}/run-validation:
+    post:
+      tags: [Validation]
+      summary: Queue validation for an import batch
+      operationId: runValidation
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/BatchIdPath"
+      responses:
+        "202":
+          description: Validation queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AsyncJobEnvelope"
+  /v1/businesses/{businessId}/validation-results:
+    get:
+      tags: [Validation]
+      summary: List validation results
+      operationId: listValidationResults
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/Cursor"
+        - in: query
+          name: reportingPeriodId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: severity
+          schema: { type: string, enum: [info, warning, blocking] }
+      responses:
+        "200":
+          description: Validation results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationResultListEnvelope"
+  /v1/businesses/{businessId}/reconciliation-runs:
+    get:
+      tags: [Reconciliation]
+      summary: List reconciliation runs
+      operationId: listReconciliationRuns
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - in: query
+          name: reportingPeriodId
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Reconciliation runs
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReconciliationRunListEnvelope"
+    post:
+      tags: [Reconciliation]
+      summary: Create a reconciliation run
+      operationId: createReconciliationRun
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateReconciliationRunRequest"
+      responses:
+        "202":
+          description: Reconciliation queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AsyncJobEnvelope"
+  /v1/businesses/{businessId}/reconciliation-runs/{runId}:
+    get:
+      tags: [Reconciliation]
+      summary: Get reconciliation run
+      operationId: getReconciliationRun
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/RunIdPath"
+      responses:
+        "200":
+          description: Reconciliation run
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReconciliationRunEnvelope"
+  /v1/businesses/{businessId}/reconciliation-runs/{runId}/submit:
+    post:
+      tags: [Reconciliation]
+      summary: Submit reconciliation run for approval
+      operationId: submitReconciliationRun
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/RunIdPath"
+      responses:
+        "200":
+          description: Reconciliation submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReconciliationRunEnvelope"
+  /v1/businesses/{businessId}/issues:
+    get:
+      tags: [Issues]
+      summary: List issues
+      operationId: listIssues
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/Cursor"
+        - in: query
+          name: state
+          schema: { type: string }
+        - in: query
+          name: severity
+          schema: { type: string }
+        - in: query
+          name: branchId
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Issues
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IssueListEnvelope"
+  /v1/businesses/{businessId}/issues/{issueId}:
+    get:
+      tags: [Issues]
+      summary: Get issue details
+      operationId: getIssue
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IssueIdPath"
+      responses:
+        "200":
+          description: Issue details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IssueEnvelope"
+  /v1/businesses/{businessId}/issues/{issueId}/actions:
+    post:
+      tags: [Issues]
+      summary: Apply an issue action
+      operationId: actOnIssue
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IssueIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IssueActionRequest"
+      responses:
+        "200":
+          description: Issue updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IssueEnvelope"
+  /v1/businesses/{businessId}/issues/{issueId}/notes:
+    get:
+      tags: [Issues]
+      summary: List issue notes
+      operationId: listIssueNotes
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IssueIdPath"
+      responses:
+        "200":
+          description: Issue notes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NoteListEnvelope"
+    post:
+      tags: [Issues]
+      summary: Add issue note
+      operationId: createIssueNote
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IssueIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNoteRequest"
+      responses:
+        "201":
+          description: Note created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NoteEnvelope"
+  /v1/businesses/{businessId}/reporting-periods/{periodId}/close-status:
+    get:
+      tags: [Reporting Periods]
+      summary: Get period close status
+      operationId: getPeriodCloseStatus
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/PeriodIdPath"
+      responses:
+        "200":
+          description: Close status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PeriodCloseStatusEnvelope"
+  /v1/businesses/{businessId}/reporting-periods/{periodId}/submit-close:
+    post:
+      tags: [Reporting Periods]
+      summary: Submit reporting period for close or finalize if allowed
+      operationId: submitPeriodClose
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/PeriodIdPath"
+      responses:
+        "200":
+          description: Close transition handled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportingPeriodEnvelope"
+  /v1/businesses/{businessId}/approval-steps:
+    get:
+      tags: [Approvals]
+      summary: List approval steps
+      operationId: listApprovalSteps
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - in: query
+          name: parentType
+          schema: { type: string }
+        - in: query
+          name: parentId
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Approval steps
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalStepListEnvelope"
+  /v1/businesses/{businessId}/approval-steps/{approvalStepId}/decide:
+    post:
+      tags: [Approvals]
+      summary: Approve or reject an approval step
+      operationId: decideApprovalStep
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/ApprovalStepIdPath"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApprovalDecisionRequest"
+      responses:
+        "200":
+          description: Approval decision recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalStepEnvelope"
+  /v1/businesses/{businessId}/export-packs:
+    get:
+      tags: [Exports]
+      summary: List export packs
+      operationId: listExportPacks
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - in: query
+          name: reportingPeriodId
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Export packs
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExportPackListEnvelope"
+    post:
+      tags: [Exports]
+      summary: Queue export pack generation
+      operationId: createExportPack
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateExportPackRequest"
+      responses:
+        "202":
+          description: Export job queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AsyncJobEnvelope"
+  /v1/businesses/{businessId}/export-packs/{exportPackId}:
+    get:
+      tags: [Exports]
+      summary: Get export pack status
+      operationId: getExportPack
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/ExportPackIdPath"
+      responses:
+        "200":
+          description: Export pack details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExportPackEnvelope"
+  /v1/businesses/{businessId}/audit-events:
+    get:
+      tags: [Audit]
+      summary: List audit events
+      operationId: listAuditEvents
+      parameters:
+        - $ref: "#/components/parameters/BusinessIdPath"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Audit events
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditEventListEnvelope"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    BusinessIdPath:
+      in: path
+      name: businessId
+      required: true
+      schema: { type: string, format: uuid }
+    BranchIdPath:
+      in: path
+      name: branchId
+      required: true
+      schema: { type: string, format: uuid }
+    ChannelIdPath:
+      in: path
+      name: channelId
+      required: true
+      schema: { type: string, format: uuid }
+    PeriodIdPath:
+      in: path
+      name: periodId
+      required: true
+      schema: { type: string, format: uuid }
+    BatchIdPath:
+      in: path
+      name: batchId
+      required: true
+      schema: { type: string, format: uuid }
+    TemplateIdPath:
+      in: path
+      name: templateId
+      required: true
+      schema: { type: string, format: uuid }
+    RunIdPath:
+      in: path
+      name: runId
+      required: true
+      schema: { type: string, format: uuid }
+    IssueIdPath:
+      in: path
+      name: issueId
+      required: true
+      schema: { type: string, format: uuid }
+    ApprovalStepIdPath:
+      in: path
+      name: approvalStepId
+      required: true
+      schema: { type: string, format: uuid }
+    ExportPackIdPath:
+      in: path
+      name: exportPackId
+      required: true
+      schema: { type: string, format: uuid }
+    Cursor:
+      in: query
+      name: cursor
+      required: false
+      schema: { type: string }
+    IdempotencyKey:
+      in: header
+      name: Idempotency-Key
+      required: false
+      schema: { type: string }
+  schemas:
+    Meta:
+      type: object
+      properties:
+        requestId: { type: string }
+        timestamp: { type: string, format: date-time }
+        pagination:
+          type: object
+          properties:
+            nextCursor: { type: [string, 'null'] }
+            hasMore: { type: boolean }
+    ErrorEnvelope:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: { type: object, additionalProperties: true }
+        meta:
+          $ref: "#/components/schemas/Meta"
+    DependencyCheckResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok, error]
+    HealthzResponse:
+      type: object
+      required: [status, service, version, request_id]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        service: { type: string }
+        version: { type: string }
+        request_id: { type: string }
+    ReadyzResponse:
+      type: object
+      required: [status, service, version, request_id, checks]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        service: { type: string }
+        version: { type: string }
+        request_id: { type: string }
+        checks:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/DependencyCheckResponse"
+    AsyncJob:
+      type: object
+      properties:
+        jobId: { type: string }
+        status: { type: string }
+        targetType: { type: string }
+        targetId: { type: string, format: uuid }
+    AsyncJobEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/AsyncJob" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    User:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        fullName: { type: string }
+        status: { type: string }
+    UserEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/User" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    Business:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        legalName: { type: string }
+        tradeName: { type: [string, 'null'] }
+        tin: { type: [string, 'null'] }
+        timezone: { type: string }
+        currencyCode: { type: string }
+        reconciliationCadence: { type: string }
+        status: { type: string }
+    BusinessEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/Business" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CreateBusinessRequest:
+      type: object
+      required: [legalName]
+      properties:
+        legalName: { type: string }
+        tradeName: { type: string }
+        tin: { type: string }
+        registeredAddress: { type: string }
+        timezone: { type: string, default: Asia/Manila }
+        currencyCode: { type: string, default: PHP }
+        fiscalYearStartMonth: { type: integer, minimum: 1, maximum: 12 }
+        reconciliationCadence: { type: string, enum: [daily, weekly, monthly] }
+    UpdateBusinessRequest:
+      type: object
+      properties:
+        legalName: { type: string }
+        tradeName: { type: string }
+        tin: { type: string }
+        registeredAddress: { type: string }
+        timezone: { type: string }
+        currencyCode: { type: string }
+        fiscalYearStartMonth: { type: integer, minimum: 1, maximum: 12 }
+        reconciliationCadence: { type: string, enum: [daily, weekly, monthly] }
+    Branch:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        businessId: { type: string, format: uuid }
+        code: { type: string }
+        name: { type: string }
+        region: { type: [string, 'null'] }
+        status: { type: string }
+        healthScore: { type: [number, 'null'] }
+        openIssueCount: { type: integer }
+        lastSyncAt: { type: [string, 'null'], format: date-time }
+    BranchEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/Branch" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    BranchListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Branch" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CreateBranchRequest:
+      type: object
+      required: [code, name]
+      properties:
+        code: { type: string }
+        name: { type: string }
+        region: { type: string }
+        status: { type: string, enum: [active, inactive] }
+    UpdateBranchRequest:
+      type: object
+      properties:
+        code: { type: string }
+        name: { type: string }
+        region: { type: string }
+        status: { type: string, enum: [active, inactive, archived] }
+    Channel:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        businessId: { type: string, format: uuid }
+        name: { type: string }
+        channelType: { type: string }
+        status: { type: string }
+    ChannelEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/Channel" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ChannelListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Channel" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CreateChannelRequest:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        channelType: { type: string, enum: [walk_in, pickup, delivery_marketplace, manual, other] }
+        status: { type: string, enum: [active, inactive] }
+    UpdateChannelRequest:
+      type: object
+      properties:
+        name: { type: string }
+        channelType: { type: string }
+        status: { type: string }
+    ReportingPeriod:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+        closeState: { type: string }
+        thresholdVariancePct: { type: number }
+    ReportingPeriodEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/ReportingPeriod" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ReportingPeriodListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ReportingPeriod" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CreateReportingPeriodRequest:
+      type: object
+      required: [label, startDate, endDate]
+      properties:
+        label: { type: string }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+        thresholdVariancePct: { type: number }
+    UpdateReportingPeriodRequest:
+      type: object
+      properties:
+        label: { type: string }
+        thresholdVariancePct: { type: number }
+    InitiateUploadRequest:
+      type: object
+      required: [filename, contentType, byteSize, checksumSha256]
+      properties:
+        filename: { type: string }
+        contentType: { type: string }
+        byteSize: { type: integer }
+        checksumSha256: { type: string }
+    UploadInitiation:
+      type: object
+      properties:
+        uploadId: { type: string }
+        storageKey: { type: string }
+        uploadUrl: { type: string }
+        headers:
+          type: object
+          additionalProperties: { type: string }
+        expiresAt: { type: string, format: date-time }
+    UploadInitiationEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/UploadInitiation" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CompleteUploadRequest:
+      type: object
+      required: [storageKey, filename, reportingPeriodId, sourceType]
+      properties:
+        storageKey: { type: string }
+        filename: { type: string }
+        reportingPeriodId: { type: string, format: uuid }
+        sourceType: { type: string }
+        sourceDefinitionId: { type: string, format: uuid }
+        batchName: { type: string }
+    ImportBatch:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        sourceFileId: { type: string, format: uuid }
+        reportingPeriodId: { type: string, format: uuid }
+        sourceType: { type: string }
+        batchName: { type: [string, 'null'] }
+        state: { type: string }
+        failureReason: { type: [string, 'null'] }
+        parseSummary:
+          type: object
+          additionalProperties: true
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ImportBatchEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/ImportBatch" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ImportBatchListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ImportBatch" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    MappingSuggestion:
+      type: object
+      properties:
+        sourceColumn: { type: string }
+        canonicalField: { type: string }
+        confidenceScore: { type: number }
+        sourceOfTruth: { type: string, enum: [rules, ai_suggestion, user_confirmed] }
+        notes: { type: string }
+    MappingSuggestionsEnvelope:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            batchId: { type: string, format: uuid }
+            suggestions:
+              type: array
+              items: { $ref: "#/components/schemas/MappingSuggestion" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ConfirmMappingRequest:
+      type: object
+      required: [decisions]
+      properties:
+        decisions:
+          type: array
+          items:
+            type: object
+            required: [sourceColumn, canonicalField, sourceOfTruth]
+            properties:
+              sourceColumn: { type: string }
+              canonicalField: { type: string }
+              sourceOfTruth: { type: string }
+              transformType: { type: string }
+              transformConfig:
+                type: object
+                additionalProperties: true
+        saveAsTemplate: { type: boolean, default: false }
+        templateName: { type: string }
+    MappingTemplate:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        sourceType: { type: string }
+        templateName: { type: string }
+        state: { type: string }
+        activeVersionNo: { type: [integer, 'null'] }
+    MappingTemplateEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/MappingTemplate" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    MappingTemplateListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/MappingTemplate" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CreateMappingTemplateRequest:
+      type: object
+      required: [sourceType, templateName, decisions]
+      properties:
+        sourceType: { type: string }
+        templateName: { type: string }
+        decisions:
+          type: array
+          items:
+            $ref: "#/components/schemas/MappingSuggestion"
+    ActivateMappingTemplateRequest:
+      type: object
+      required: [versionNo]
+      properties:
+        versionNo: { type: integer }
+    ValidationResult:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        ruleCode: { type: string }
+        ruleLabel: { type: string }
+        severity: { type: string }
+        resultStatus: { type: string }
+        message: { type: string }
+        recordId: { type: [string, 'null'], format: uuid }
+        details:
+          type: object
+          additionalProperties: true
+    ValidationResultListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ValidationResult" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CreateReconciliationRunRequest:
+      type: object
+      required: [reportingPeriodId]
+      properties:
+        reportingPeriodId: { type: string, format: uuid }
+    ReconciliationRun:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        reportingPeriodId: { type: string, format: uuid }
+        state: { type: string }
+        runVersion: { type: integer }
+        summary:
+          type: object
+          additionalProperties: true
+        createdAt: { type: string, format: date-time }
+    ReconciliationRunEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/ReconciliationRun" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ReconciliationRunListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ReconciliationRun" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    Issue:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        issueType: { type: string }
+        severity: { type: string }
+        state: { type: string }
+        title: { type: string }
+        description: { type: string }
+        branchId: { type: [string, 'null'], format: uuid }
+        ownerUserId: { type: [string, 'null'], format: uuid }
+        dueAt: { type: [string, 'null'], format: date-time }
+        createdAt: { type: string, format: date-time }
+    IssueEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/Issue" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    IssueListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Issue" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    IssueActionRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [assign, review, resolve, approve_exception, ignore, reopen]
+        ownerUserId: { type: string, format: uuid }
+        reason: { type: string }
+        details:
+          type: object
+          additionalProperties: true
+    Note:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        authorUserId: { type: [string, 'null'], format: uuid }
+        body: { type: string }
+        visibility: { type: string }
+        createdAt: { type: string, format: date-time }
+    NoteEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/Note" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    NoteListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Note" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    CreateNoteRequest:
+      type: object
+      required: [body]
+      properties:
+        body: { type: string }
+        visibility: { type: string, enum: [internal, customer_visible] }
+    PeriodCloseStatusEnvelope:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            reportingPeriodId: { type: string, format: uuid }
+            closeState: { type: string }
+            checks:
+              type: array
+              items:
+                type: object
+                properties:
+                  checkCode: { type: string }
+                  checkLabel: { type: string }
+                  status: { type: string }
+                  details:
+                    type: object
+                    additionalProperties: true
+            approvalsPending: { type: integer }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ApprovalStep:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        parentType: { type: string }
+        parentId: { type: string, format: uuid }
+        approverUserId: { type: string, format: uuid }
+        state: { type: string }
+        stepOrder: { type: integer }
+        decisionNote: { type: [string, 'null'] }
+        decidedAt: { type: [string, 'null'], format: date-time }
+    ApprovalStepEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/ApprovalStep" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ApprovalStepListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ApprovalStep" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ApprovalDecisionRequest:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [approved, rejected] }
+        decisionNote: { type: string }
+    CreateExportPackRequest:
+      type: object
+      required: [reportingPeriodId, type]
+      properties:
+        reportingPeriodId: { type: string, format: uuid }
+        type: { type: string }
+    ExportPack:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        reportingPeriodId: { type: string, format: uuid }
+        type: { type: string }
+        state: { type: string }
+        filename: { type: [string, 'null'] }
+        downloadUrl: { type: [string, 'null'] }
+        expiresAt: { type: [string, 'null'], format: date-time }
+    ExportPackEnvelope:
+      type: object
+      properties:
+        data: { $ref: "#/components/schemas/ExportPack" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    ExportPackListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ExportPack" }
+        meta: { $ref: "#/components/schemas/Meta" }
+    AuditEvent:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        eventType: { type: string }
+        objectType: { type: string }
+        objectId: { type: [string, 'null'], format: uuid }
+        actorUserId: { type: [string, 'null'], format: uuid }
+        occurredAt: { type: string, format: date-time }
+        metadata:
+          type: object
+          additionalProperties: true
+    AuditEventListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/AuditEvent" }
+        meta: { $ref: "#/components/schemas/Meta" }

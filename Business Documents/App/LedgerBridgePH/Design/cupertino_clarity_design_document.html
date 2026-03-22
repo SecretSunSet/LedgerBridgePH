@@ -1,0 +1,42 @@
+# Design Specification: Cupertino Clarity (LedgerBridge PH v2)
+
+## 1. Creative North Star: "The Digital Atelier"
+The v2 design for LedgerBridge PH moves away from "Architectural Ledger" and toward a high-end, precise, yet approachable tool. It prioritizes clarity, whitespace, and fluid depth to turn complex compliance data into a manageable, even pleasant, experience.
+
+## 2. Visual Language & Tone
+- **Tone:** Professional, Precise, Trustworthy, Modern, Airy.
+- **Visual Style:** High-fidelity "Apple/iOS" aesthetic.
+- **Key Principles:**
+    - **Whitespace as a Component:** Generous margins and padding to prevent data overwhelm.
+    - **Layered Elevation:** Use of subtle blurs (backdrop-filter) and soft shadows to create a sense of hierarchy.
+    - **Soft Geometry:** Large border radii (24px+) for cards and buttons to feel modern and friendly.
+
+## 3. Design System Specs (Cupertino Clarity)
+- **Primary Color:** `#007AFF` (Apple Blue) for CTAs and active states.
+- **Secondary Colors:** Slate/Gray scale for borders and text to maintain high contrast.
+- **Typography:** **Inter** font stack. High tracking-tight for headers; regular for body data.
+- **Roundness:** **ROUND_FULL** for most interactive components.
+- **Elevation:** Flat surfaces with `backdrop-blur-md` on navigation elements.
+
+## 4. Key Screen Transformations (v1 to v2)
+### Landing / Sign-in (v2)
+- **Shift:** From a dense information layout to a centered, high-focus sign-in experience.
+- **Benefit:** Reduces cognitive load for returning users and emphasizes security.
+
+### Import Dashboard (v2)
+- **Shift:** Replaced tight tables with card-based summaries and a more prominent "New Import" action.
+- **Benefit:** Better visual hierarchy for quick status checks.
+
+### Exception Queue (v2)
+- **Shift:** Moved from a grid-heavy list to distinct, separated cards with severity-colored borders.
+- **Benefit:** Makes critical issues (Blocking) immediately visually distinct from warnings.
+
+### Reconciliation Workspace (v2)
+- **Shift:** Used larger typography for the "Variance Total" and simplified the trend charts.
+- **Benefit:** Highlights the most important number (the financial variance) with zero distraction.
+
+## 5. Components Summary
+- **TopNavBar:** Fixed, blurred background, centered navigation.
+- **SideNavBar:** Rounded selection states, tonal shifts for separation.
+- **Cards:** White backgrounds, soft borders, rounded corners.
+- **Buttons:** Bold colors with subtle scale-down interactions on tap.

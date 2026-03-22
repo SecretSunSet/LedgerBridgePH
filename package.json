@@ -1,0 +1,23 @@
+{
+  "name": "ledgerbridge-ph",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "turbo run dev --parallel --filter=@ledgerbridge/web --filter=@ledgerbridge/api",
+    "dev:web": "pnpm --filter @ledgerbridge/web dev",
+    "dev:api": "pnpm --filter @ledgerbridge/api dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "openapi:validate": "redocly lint openapi/LedgerBridge_PH_OpenAPI_v1.yaml"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^1.27.1",
+    "prettier": "^3.4.2",
+    "turbo": "^2.4.0"
+  }
+}

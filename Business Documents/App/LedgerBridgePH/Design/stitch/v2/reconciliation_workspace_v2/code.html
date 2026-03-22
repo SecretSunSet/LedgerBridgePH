@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LedgerBridge PH - Reconciliation Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f9f9fe",
+                        "surface-container-high": "#e8e8ed",
+                        "surface-bright": "#f9f9fe",
+                        "outline-variant": "#c1c6d7",
+                        "on-secondary-container": "#2d4c83",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-tertiary-fixed": "#351000",
+                        "surface-container-highest": "#e2e2e7",
+                        "tertiary-container": "#c64f00",
+                        "inverse-surface": "#2e3034",
+                        "primary-container": "#0070eb",
+                        "surface-variant": "#e2e2e7",
+                        "outline": "#717786",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f0f5",
+                        "on-surface": "#1a1c1f",
+                        "inverse-primary": "#adc6ff",
+                        "on-primary-fixed": "#001a41",
+                        "surface-tint": "#005bc1",
+                        "on-secondary-fixed-variant": "#26467d",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#ededf2",
+                        "primary": "#0058bc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#414755",
+                        "on-primary-fixed-variant": "#004493",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "secondary": "#405e96",
+                        "surface": "#f9f9fe",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "surface-dim": "#d9dade",
+                        "on-secondary-fixed": "#001a41",
+                        "on-primary-container": "#fefcff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-background": "#1a1c1f",
+                        "tertiary": "#9e3d00",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#a1befd",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f3f8",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#d8e2ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary/10">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 border-r border-slate-200/50 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-900 font-['Inter'] text-sm font-medium p-4 gap-2 z-40">
+<div class="flex items-center gap-3 px-2 py-4 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h2 class="text-blue-600 font-black tracking-tighter leading-none">LedgerBridge PH</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">F&amp;B Compliance</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-xl transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-xl transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span>Imports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-xl transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span>Exceptions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-blue-600 shadow-sm rounded-xl transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span>Reconciliation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-xl transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-xl transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 space-y-1">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary py-3 rounded-xl font-semibold mb-4 shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+                New Reconciliation
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-xl" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 rounded-xl" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-64 min-h-screen pb-20">
+<!-- Top Navigation (Authority Source: JSON) -->
+<header class="bg-white/80 backdrop-blur-md font-['Inter'] antialiased tracking-tight shadow-[0_10px_40px_rgba(26,28,31,0.06)] flex justify-between items-center w-full px-8 h-16 sticky top-0 z-30">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold tracking-tighter text-slate-900">Reconciliation Workspace</span>
+<nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Dashboard</a>
+<a class="text-blue-600 border-b-2 border-blue-600 pb-1" href="#">Reports</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/20">
+<img alt="User Profile Avatar" data-alt="Close-up of a smiling professional user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_v295RqienceYmNiVz3T46TTEs3RUmnNrbL5DgZwi1gRU6snKgn1SemKNHm0riRTV6WW6-r7UqcH75o47Aj-QOUa6puM8aJJz4WC_goUi8CyKpQr7apzcsfYvQ07PsX52RJ4hPvWajlxBrhKdj0xjlTDp8BvSnsEADXV5r_-kiq6_4cxK0r3OpUa71W-iJ6tvsEaEORamHQsaUmPDOOQi7PeESgo7JANCpyFLePLI3ftywYc9CT_tgkMjj7CVG139P5WKtrFXK1I"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 max-w-7xl mx-auto space-y-10">
+<!-- Hero Stats: Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Large Variance Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-lg p-8 shadow-[0_10px_40px_rgba(26,28,31,0.04)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-sm font-semibold uppercase tracking-[0.1em] text-on-surface-variant/70">Total Variance</span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-error text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 2.4%
+                            </span>
+</div>
+<h1 class="text-5xl font-extrabold tracking-tight text-on-surface mb-2">₱ 1,482,904.50</h1>
+<p class="text-on-surface-variant text-sm font-medium">Aggregated across 12 operational units for Q3 Period</p>
+<div class="mt-12 flex items-center gap-4">
+<button class="px-6 py-3 bg-primary text-on-primary rounded-full font-bold text-sm shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                                Review Discrepancies
+                            </button>
+<button class="px-6 py-3 bg-surface-container-highest text-primary rounded-full font-bold text-sm hover:bg-surface-container-high transition-colors">
+                                Export PDF
+                            </button>
+</div>
+</div>
+</div>
+<!-- Compliance Note Callout -->
+<div class="md:col-span-4 bg-primary/5 rounded-lg p-8 flex flex-col justify-between border-l-4 border-primary">
+<div>
+<div class="flex items-center gap-2 text-primary mb-4">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-bold text-sm uppercase tracking-wider">Compliance Note</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed font-medium">
+                            The current audit period requires mandatory reconciliation of all transactions exceeding ₱50k. Ensure all attachments are verified before closing the weekly ledger.
+                        </p>
+</div>
+<div class="mt-6 flex items-center gap-3 p-3 bg-white/50 rounded-xl backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary text-xl">info</span>
+<span class="text-xs font-semibold text-on-surface-variant">Last verified 4 hours ago</span>
+</div>
+</div>
+</div>
+<!-- Comparison & Trends Section -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+<!-- Comparison Table -->
+<div class="bg-surface-container-lowest rounded-lg p-1 shadow-[0_10px_40px_rgba(26,28,31,0.04)] overflow-hidden">
+<div class="p-6 border-b border-surface-container">
+<h3 class="text-lg font-bold text-on-surface">Branch Performance</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">
+<tr>
+<th class="px-6 py-4">Branch Office</th>
+<th class="px-6 py-4">Matched</th>
+<th class="px-6 py-4">Unresolved</th>
+<th class="px-6 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="font-semibold text-on-surface">Manila HQ</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">98.2%</td>
+<td class="px-6 py-5 font-bold text-error">₱ 12,400</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-bold text-xs hover:underline">Details</button>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span class="font-semibold text-on-surface">Cebu Hub</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">84.5%</td>
+<td class="px-6 py-5 font-bold text-error">₱ 412,800</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-bold text-xs hover:underline">Details</button>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="font-semibold text-on-surface">Davao Station</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">96.8%</td>
+<td class="px-6 py-5 font-bold text-error">₱ 8,200</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-bold text-xs hover:underline">Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Trend Chart Section -->
+<div class="bg-surface-container-lowest rounded-lg p-8 shadow-[0_10px_40px_rgba(26,28,31,0.04)]">
+<div class="flex items-center justify-between mb-10">
+<h3 class="text-lg font-bold text-on-surface">Variance Trend</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full text-on-surface-variant">Wk 1</span>
+<span class="px-3 py-1 bg-primary text-[10px] font-bold rounded-full text-on-primary">Wk 2</span>
+<span class="px-3 py-1 bg-surface-container text-[10px] font-bold rounded-full text-on-surface-variant">Wk 3</span>
+</div>
+</div>
+<div class="flex items-end justify-between h-48 gap-4 px-4">
+<div class="flex-1 bg-primary-container/10 rounded-t-xl relative group" style="height: 60%">
+<div class="absolute inset-x-0 bottom-0 bg-primary-container rounded-t-xl transition-all duration-300 group-hover:opacity-80" style="height: 40%"></div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-on-surface-variant">MON</div>
+</div>
+<div class="flex-1 bg-primary-container/10 rounded-t-xl relative group" style="height: 80%">
+<div class="absolute inset-x-0 bottom-0 bg-primary-container rounded-t-xl transition-all duration-300 group-hover:opacity-80" style="height: 70%"></div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-on-surface-variant">TUE</div>
+</div>
+<div class="flex-1 bg-primary-container/10 rounded-t-xl relative group" style="height: 100%">
+<div class="absolute inset-x-0 bottom-0 bg-primary-container rounded-t-xl transition-all duration-300 group-hover:opacity-80" style="height: 85%"></div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-on-surface-variant">WED</div>
+</div>
+<div class="flex-1 bg-primary-container/10 rounded-t-xl relative group" style="height: 70%">
+<div class="absolute inset-x-0 bottom-0 bg-primary-container rounded-t-xl transition-all duration-300 group-hover:opacity-80" style="height: 30%"></div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-on-surface-variant">THU</div>
+</div>
+<div class="flex-1 bg-primary-container/10 rounded-t-xl relative group" style="height: 90%">
+<div class="absolute inset-x-0 bottom-0 bg-primary-container rounded-t-xl transition-all duration-300 group-hover:opacity-80" style="height: 60%"></div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-on-surface-variant">FRI</div>
+</div>
+<div class="flex-1 bg-primary-container/10 rounded-t-xl relative group" style="height: 40%">
+<div class="absolute inset-x-0 bottom-0 bg-primary-container rounded-t-xl transition-all duration-300 group-hover:opacity-80" style="height: 20%"></div>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-on-surface-variant">SAT</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Hub -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-6 p-10 bg-surface-container-low rounded-lg border border-outline-variant/10">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">insights</span>
+</div>
+<div>
+<h4 class="text-xl font-bold text-on-surface">Ready to Finalize?</h4>
+<p class="text-on-surface-variant max-w-md">Once all branches reach &gt;95% match rate, you can submit the monthly consolidation report.</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-8 py-4 bg-white text-on-surface font-bold rounded-full shadow-sm hover:bg-surface-container-high transition-colors">Save Draft</button>
+<button class="px-8 py-4 bg-primary text-on-primary font-bold rounded-full shadow-lg shadow-primary/30 active:scale-95 transition-all">Submit for Approval</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation (Authority Source: Logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/70 backdrop-blur-xl border-t border-outline-variant/20 flex items-center justify-around h-16 px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span class="text-[10px] font-bold">Recon</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-[10px] font-bold">Reports</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Config</span>
+</a>
+</nav>
+</body></html>

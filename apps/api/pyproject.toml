@@ -1,0 +1,46 @@
+[project]
+name = "ledgerbridge-api"
+version = "0.1.0"
+description = "FastAPI bootstrap service for LedgerBridge PH."
+requires-python = ">=3.12"
+dependencies = [
+  "boto3>=1.35.76",
+  "fastapi>=0.115.6",
+  "psycopg[binary]>=3.2.3",
+  "pydantic-settings>=2.7.0",
+  "redis>=5.2.1",
+  "sqlalchemy>=2.0.36",
+  "uvicorn[standard]>=0.34.0"
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28.1",
+  "mypy>=1.13.0",
+  "pytest>=8.3.4",
+  "pytest-cov>=6.0.0",
+  "ruff>=0.8.4"
+]
+
+[build-system]
+requires = ["setuptools>=75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+strict_optional = true
